@@ -26,8 +26,9 @@ import java.nio.charset.StandardCharsets;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Our own plugin: the web app feeds the home-screen widget through it
+        // Our own plugins: home-screen widget + native Fingerprint/Face/PIN BiometricPrompt
         registerPlugin(RuangWidgetPlugin.class);
+        registerPlugin(RuangBiometricPlugin.class);
         super.onCreate(savedInstanceState);
 
         createChatChannel();

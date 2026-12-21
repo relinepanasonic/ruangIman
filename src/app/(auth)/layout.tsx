@@ -7,21 +7,41 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0a0d1a] px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-6 flex flex-col items-center">
-          <div className="mb-4 overflow-hidden rounded-2xl bg-[#111] p-3 shadow-[0_0_20px_rgba(212,175,55,0.15)] ring-1 ring-brand-gold/20">
-            <Image src="/logo.png" alt="Ruang Iman Logo" width={80} height={80} className="rounded-xl object-contain" />
+    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#0c1018] px-4 py-8">
+      {/* Subtle warm ambient gold aura */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/4 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[120px]"
+        style={{ background: "radial-gradient(circle, rgba(214,176,114,0.45), transparent 70%)" }}
+      />
+
+      <div className="relative z-10 w-full max-w-[390px]">
+        {/* Brand mark */}
+        <div className="mb-5 flex flex-col items-center">
+          <div className="mb-2.5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#131823] p-2 shadow-[8px_8px_18px_#06080d,-6px_-6px_14px_rgba(255,255,255,0.035)] ring-1 ring-brand-gold/25">
+            <Image src="/logo.png" alt="Ruang Iman" width={42} height={42} className="rounded-xl object-contain" priority />
           </div>
-          <h1 className="text-xl font-bold text-brand-gold leading-tight text-center">Ruang Iman</h1>
+          <h1
+            className="text-base font-bold tracking-wide text-brand-gold"
+            style={{ fontFamily: "'Lora', Georgia, serif" }}
+          >
+            Ruang Iman
+          </h1>
         </div>
-        <div className="rounded-2xl bg-[#1a1d24] p-8 shadow-xl border border-[#333]">
+
+        {/* Soft Neumorphic Dark Card */}
+        <div className="rounded-[32px] border border-white/[0.05] bg-[#131823] p-6 shadow-[16px_16px_34px_#06080d,-12px_-12px_28px_rgba(255,255,255,0.03)] sm:p-7">
           {children}
         </div>
-        <p className="mt-5 text-center text-xs text-[#8b8f98]">
-          <Link href="/privacy" className="underline hover:text-white">Kebijakan Privasi</Link>
-          <span className="mx-2">·</span>
-          <Link href="/hapus-akun" className="underline hover:text-white">Hapus akun</Link>
+
+        <p className="mt-5 text-center text-[11px] text-[#7c8394]">
+          <Link href="/privacy" className="underline-offset-2 transition hover:text-brand-gold hover:underline">
+            Kebijakan Privasi
+          </Link>
+          <span className="mx-2 opacity-40">·</span>
+          <Link href="/hapus-akun" className="underline-offset-2 transition hover:text-brand-gold hover:underline">
+            Hapus akun
+          </Link>
         </p>
       </div>
     </div>
